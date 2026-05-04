@@ -27,14 +27,14 @@ class AboutViewTest(TestCase):
 class DownloadsViewTest(TestCase):
     def setUp(self):
         DownloadItem.objects.create(
-            name="ViSERA Desktop",
+            name="Radiuma Desktop",
             platform="windows",
             version="1.0",
             download_url="https://example.com/windows",
             is_active=True,
         )
         DownloadItem.objects.create(
-            name="ViSERA Desktop",
+            name="Radiuma Desktop",
             platform="macos",
             version="Coming Soon",
             download_url="#",

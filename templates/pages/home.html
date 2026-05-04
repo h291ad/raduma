@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}Home{% endblock %}
-{% block meta_description %}Tecvico Corp — A Powerful Workflow Generator for Standardized Radiomics Analysis and Medical Image Visualization.{% endblock %}
+{% block meta_description %}Radiuma — A Powerful Workflow Generator for Standardized Radiomics Analysis and Medical Image Visualization.{% endblock %}
 
 {% block content %}
 
@@ -11,25 +11,33 @@
     <div class="blob blob--1"></div>
     <div class="blob blob--2"></div>
     <div class="blob blob--3"></div>
+    <img src="{% static 'images/blob-blue-1.svg' %}" class="blob-img blob-img--hero-left" alt="" />
+    <img src="{% static 'images/abstract-shapes.svg' %}" class="blob-img blob-img--hero-right" alt="" />
   </div>
   <div class="container hero-content">
-    <div class="hero-badge">Developing since 2021</div>
-    <h1 class="hero-title" id="hero-heading">
-      Tecvico,
-      <br />
-      <span class="gradient-text">A Powerful Workflow Generator</span>
-    </h1>
-    <p class="hero-subtitle">
-      for Standardized Radiomics Analysis and Medical Image Visualization
-    </p>
-    <p class="hero-description">
-      ViSERA is a free, open-source software specialized for visualization, processing,
-      segmentation, registration, fusion and analysis of medical and biomedical images,
-      including radiomics and machine learning analysis.
-    </p>
-    <div class="hero-actions">
-      <a href="{% url 'pages:downloads' %}" class="btn-primary">Download Now</a>
-      <a href="{% url 'pages:about' %}" class="btn-ghost">About Tecvico</a>
+    <div class="hero-text">
+      <div class="hero-badge">Developing since 2021</div>
+      <h1 class="hero-title" id="hero-heading">
+        Radiuma,
+        <br />
+        <span class="gradient-text">A Powerful Workflow Generator</span>
+      </h1>
+      <p class="hero-subtitle">
+        for Standardized Radiomics Analysis and Medical Image Visualization
+      </p>
+      <p class="hero-description">
+        Radiuma is a free, open-source software specialized for visualization, processing,
+        segmentation, registration, fusion and analysis of medical and biomedical images,
+        including radiomics and machine learning analysis.
+      </p>
+      <div class="hero-actions">
+        <a href="{% url 'pages:downloads' %}" class="btn-primary">Download Now</a>
+        <a href="{% url 'pages:about' %}" class="btn-ghost">About Radiuma</a>
+      </div>
+    </div>
+    <div class="hero-app-preview fade-in">
+      <div class="hero-app-preview-glow" aria-hidden="true"></div>
+      <img src="{% static 'images/screenshot-1.jpg' %}" alt="Radiuma application — main workflow view" loading="eager" />
     </div>
   </div>
 </section>
@@ -86,6 +94,32 @@
   </div>
 </section>
 
+<section class="section screenshots-section" aria-labelledby="screenshots-heading">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Gallery</div>
+      <h2 class="section-title" id="screenshots-heading">See Radiuma in Action</h2>
+      <p class="section-desc">
+        Explore Radiuma's powerful interface, workflow builder, and multi-modal image viewer.
+      </p>
+    </div>
+    <div class="screenshots-grid">
+      <div class="screenshot-item fade-in">
+        <img src="{% static 'images/screenshot-2.jpg' %}" alt="Radiuma full workflow interface" loading="lazy" />
+      </div>
+      <div class="screenshot-item fade-in">
+        <img src="{% static 'images/screenshot-3.png' %}" alt="Radiuma panel view" loading="lazy" />
+      </div>
+      <div class="screenshot-item fade-in">
+        <img src="{% static 'images/screenshot-5.png' %}" alt="Radiuma segmentation view" loading="lazy" />
+      </div>
+      <div class="screenshot-item fade-in">
+        <img src="{% static 'images/screenshot-8.jpg' %}" alt="Radiuma radiomics results" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
 {% if nav_main_products %}
 <section class="section products-section" aria-labelledby="products-heading">
   <div class="container">
@@ -123,14 +157,14 @@
   <div class="container">
     <div class="section-header">
       <div class="section-badge">Value Proposition</div>
-      <h2 class="section-title" id="problems-heading">What Problems Does Tecvico Solve?</h2>
+      <h2 class="section-title" id="problems-heading">What Problems Does Radiuma Solve?</h2>
     </div>
     <div class="problems-grid">
       <div class="problem-item glass-card fade-in">
         <div class="problem-number" aria-hidden="true">01</div>
         <h3 class="problem-title">Accessibility</h3>
         <p class="problem-desc">
-          Tecvico provides a user-friendly interface and a wide range of tools, allowing
+          Radiuma provides a user-friendly interface and a wide range of tools, allowing
           researchers to perform complex data analysis without extensive technical knowledge
           or programming expertise.
         </p>
@@ -139,7 +173,7 @@
         <div class="problem-number" aria-hidden="true">02</div>
         <h3 class="problem-title">Integrated Tools</h3>
         <p class="problem-desc">
-          Tecvico integrates a vast collection of tools and resources from various domains
+          Radiuma integrates a vast collection of tools and resources from various domains
           of healthcare and medical imaging research in a common, unified environment.
         </p>
       </div>
@@ -147,7 +181,7 @@
         <div class="problem-number" aria-hidden="true">03</div>
         <h3 class="problem-title">Flexibility</h3>
         <p class="problem-desc">
-          Tecvico offers flexibility in terms of tool optimization and workflow customization
+          Radiuma offers flexibility in terms of tool optimization and workflow customization
           to match your specific research requirements.
         </p>
       </div>
@@ -171,7 +205,7 @@
         <div class="section-badge">Our Story</div>
         <h2 class="section-title" id="about-strip-heading">More to Know</h2>
         <p class="about-strip-text">
-          Tecvico has been developing since 2021 by the Quantitative Radiomolecular Imaging
+          Radiuma has been developing since 2021 by the Quantitative Radiomolecular Imaging
           and Therapy (Qurit) lab &amp; program at the University of British Columbia &amp;
           BC Cancer Research Institute, Vancouver, BC, Canada.
         </p>

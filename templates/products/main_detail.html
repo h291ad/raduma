@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
+
 {% block title %}{{ main_product.name }}{% endblock %}
 {% block meta_description %}{{ main_product.short_description }}{% endblock %}
 
@@ -34,11 +35,13 @@
   <div class="container">
     <div class="product-detail-intro glass-card fade-in">
       <h2 class="sr-only" id="product-desc-heading">About {{ main_product.name }}</h2>
-      {% if main_product.image %}
       <div class="product-detail-image">
+        {% if main_product.image %}
         <img src="{{ main_product.image.url }}" alt="{{ main_product.name }}" loading="lazy" />
+        {% else %}
+        <img src="{% static 'images/logo.png' %}" alt="{{ main_product.name }} logo" loading="lazy" class="product-logo-img" />
+        {% endif %}
       </div>
-      {% endif %}
       <div class="product-detail-text">
         <p class="product-detail-desc">{{ main_product.description }}</p>
       </div>

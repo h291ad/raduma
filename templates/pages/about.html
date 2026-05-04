@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}What is Tecvico{% endblock %}
-{% block meta_description %}Learn about Tecvico Corp and ViSERA — Visualized & Standardized Environment for Radiomics Analysis, developed at UBC and BC Cancer Research Institute.{% endblock %}
+{% block title %}What is Radiuma{% endblock %}
+{% block meta_description %}Learn about Radiuma and Radiuma — Visualized & Standardized Environment for Radiomics Analysis, developed at UBC and BC Cancer Research Institute.{% endblock %}
 
 {% block content %}
 
@@ -10,11 +10,13 @@
   <div class="page-hero-blobs" aria-hidden="true">
     <div class="blob blob--1"></div>
     <div class="blob blob--2"></div>
+    <img src="{% static 'images/blob-blue-2.svg' %}" class="blob-img blob-img--page-hero" alt="" />
+    <img src="{% static 'images/abstract-shapes-2.svg' %}" class="blob-img blob-img--page-corner" alt="" />
   </div>
   <div class="container">
     <div class="page-hero-content">
       <div class="section-badge">About</div>
-      <h1 class="page-hero-title" id="page-hero-heading">What is Tecvico?</h1>
+      <h1 class="page-hero-title" id="page-hero-heading">What is Radiuma?</h1>
       <p class="page-hero-subtitle">
         Visualized &amp; Standardized Environment for Radiomics Analysis
       </p>
@@ -49,7 +51,7 @@
         <div class="standard-badge">IBSI 1.0</div>
         <h3 class="standard-title">Radiomic Feature Extraction</h3>
         <p class="standard-desc">
-          ViSERA is a python-based open-source package that enables standardized and
+          Radiuma is a python-based open-source package that enables standardized and
           reproducible radiomic feature extraction in compliance with the Image Biomarker
           Standardization Initiative (IBSI 1.0).
         </p>
@@ -67,7 +69,7 @@
         <div class="standard-badge">Python</div>
         <h3 class="standard-title">Open Source</h3>
         <p class="standard-desc">
-          ViSERA is a major, entirely-revamped upgrade to the original SERA (Matlab-based),
+          Radiuma is a major, entirely-revamped upgrade to the original SERA (Matlab-based),
           now built on Python for broader accessibility and community contribution.
         </p>
       </div>
@@ -75,9 +77,29 @@
         <div class="standard-badge">End-to-End</div>
         <h3 class="standard-title">Standardized Workflows</h3>
         <p class="standard-desc">
-          ViSERA employs a number of popular image processing algorithms to create
+          Radiuma employs a number of popular image processing algorithms to create
           end-to-end standardized workflows for consistent, reproducible research results.
         </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="screenshots-about-heading">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Interface</div>
+      <h2 class="section-title" id="screenshots-about-heading">Radiuma in Action</h2>
+    </div>
+    <div class="about-screenshots-grid">
+      <div class="screenshot-item screenshot-item--featured fade-in">
+        <img src="{% static 'images/screenshot-11.jpg' %}" alt="Radiuma multi-modal viewer" loading="lazy" />
+      </div>
+      <div class="screenshot-item fade-in">
+        <img src="{% static 'images/screenshot-9.jpg' %}" alt="Radiuma settings panel" loading="lazy" />
+      </div>
+      <div class="screenshot-item fade-in">
+        <img src="{% static 'images/screenshot-10.jpg' %}" alt="Radiuma analysis results" loading="lazy" />
       </div>
     </div>
   </div>
@@ -90,12 +112,12 @@
         <div class="section-badge">History</div>
         <h2 id="history-heading">Our Origins</h2>
         <p>
-          Tecvico (formerly known as Visera) has been developing since 2021 by the
+          Radiuma has been developing since 2021 by the
           Quantitative Radiomolecular Imaging and Therapy (Qurit) lab &amp; program at the
           University of British Columbia &amp; BC Cancer Research Institute, Vancouver, BC, Canada.
         </p>
         <p>
-          Our mission is to bridge the gap between cutting-edge radiomics research and
+          Radiuma's mission is to bridge the gap between cutting-edge radiomics research and
           practical clinical application by providing standardized, reproducible, and
           user-friendly software tools.
         </p>

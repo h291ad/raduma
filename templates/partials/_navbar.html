@@ -2,9 +2,9 @@
 <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
   <div class="navbar-container">
 
-    <a href="{% url 'pages:home' %}" class="navbar-brand" aria-label="Tecvico home">
-      <span class="brand-icon">T</span>
-      <span class="brand-name">Tecvico</span>
+    <a href="{% url 'pages:home' %}" class="navbar-brand" aria-label="Radiuma home">
+      <span class="brand-icon">R</span>
+      <span class="brand-name">Radiuma</span>
     </a>
 
     <button class="navbar-toggle" id="navbarToggle" aria-expanded="false" aria-controls="navbarMenu" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
 
         <li class="nav-item">
           <a href="{% url 'pages:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
-            What is Tecvico
+            What is Radiuma
           </a>
         </li>
 

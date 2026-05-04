@@ -6,14 +6,14 @@ from apps.products.models import Article, ArticleSection, MainProduct, SubProduc
 
 MAIN_PRODUCTS = [
     {
-        "name": "ViSERA",
-        "slug": "visera",
+        "name": "Radiuma",
+        "slug": "radiuma",
         "short_description": "Visualized & Standardized Environment for Radiomics Analysis",
         "description": (
-            "ViSERA is a free, open-source software specialized for visualization, "
+            "Radiuma is a free, open-source software specialized for visualization, "
             "processing, segmentation, registration, fusion and analysis of medical and "
             "biomedical images, including radiomics and machine learning analysis. "
-            "ViSERA is a major, entirely-revamped upgrade to the original SERA "
+            "Radiuma is a major, entirely-revamped upgrade to the original SERA "
             "(Matlab-based), now built on Python for broader accessibility and community "
             "contribution. It enables standardized and reproducible radiomic feature "
             "extraction in compliance with the Image Biomarker Standardization Initiative "
@@ -28,7 +28,7 @@ MAIN_PRODUCTS = [
                 "description": (
                     "Advanced image processing capabilities including standardized filtering "
                     "techniques compliant with IBSI 2.0, image registration, fusion, and "
-                    "Standardized Uptake Value (SUV) conversion. ViSERA employs popular "
+                    "Standardized Uptake Value (SUV) conversion. Radiuma employs popular "
                     "image processing algorithms to create end-to-end standardized workflows "
                     "for consistent, reproducible research outcomes."
                 ),
@@ -37,7 +37,7 @@ MAIN_PRODUCTS = [
                     {
                         "title": "Image Filtering Techniques",
                         "description": (
-                            "ViSERA implements a comprehensive set of image filtering techniques "
+                            "Radiuma implements a comprehensive set of image filtering techniques "
                             "fully standardized against the Image Biomarker Standardization "
                             "Initiative (IBSI) phase 2. These filters enable reproducible "
                             "preprocessing across institutions and studies."
@@ -50,13 +50,13 @@ MAIN_PRODUCTS = [
                                 "value": "Mean, Gaussian, Laplacian of Gaussian (LoG), Laws kernels, Gabor, Wavelets (PyWavelets), Log-Sigma",
                                 "order": 2,
                             },
-                            {"title": "Author", "value": "Tecvico Corp R&D Team", "order": 3},
+                            {"title": "Author", "value": "Radiuma R&D Team", "order": 3},
                         ],
                     },
                     {
                         "title": "Image Registration & Fusion",
                         "description": (
-                            "ViSERA provides robust image registration and fusion methods, "
+                            "Radiuma provides robust image registration and fusion methods, "
                             "enabling multi-modal image alignment for PET/CT, PET/MRI, and "
                             "other combined modality studies. Standardized Uptake Value (SUV) "
                             "conversion is also supported."
@@ -75,7 +75,7 @@ MAIN_PRODUCTS = [
                 "slug": "radiomics-features",
                 "short_description": "IBSI 1.0 compliant handcrafted radiomic feature extraction",
                 "description": (
-                    "ViSERA provides comprehensive handcrafted radiomic feature extraction "
+                    "Radiuma provides comprehensive handcrafted radiomic feature extraction "
                     "fully standardized by the Image Biomarker Standardization Initiative "
                     "(IBSI 1.0). Features are computed from segmented regions of interest "
                     "across multiple image modalities, enabling reproducible quantitative "
@@ -86,7 +86,7 @@ MAIN_PRODUCTS = [
                     {
                         "title": "IBSI Compliant Feature Extraction",
                         "description": (
-                            "ViSERA computes a comprehensive set of radiomic features "
+                            "Radiuma computes a comprehensive set of radiomic features "
                             "covering all IBSI 1.0 feature classes. Features are extracted "
                             "from segmented Regions of Interest (ROIs) and are fully "
                             "reproducible across different platforms and institutions."
@@ -110,7 +110,7 @@ MAIN_PRODUCTS = [
                 "slug": "medical-image-visualization",
                 "short_description": "Professional multi-modality medical image viewer",
                 "description": (
-                    "ViSERA includes a professional medical image viewer that supports "
+                    "Radiuma includes a professional medical image viewer that supports "
                     "multiple imaging modalities and file formats. The viewer provides "
                     "comfortable, intuitive controls for slice navigation, windowing, "
                     "zoom, and annotation, suitable for radiation oncologists, radiologists, "
@@ -140,7 +140,7 @@ MAIN_PRODUCTS = [
                 "slug": "format-conversion",
                 "short_description": "Professional converter for medical imaging file formats",
                 "description": (
-                    "ViSERA provides a professional image format converter supporting all "
+                    "Radiuma provides a professional image format converter supporting all "
                     "major medical imaging standards. Seamlessly convert between DICOM, "
                     "NIFTI, NRRD, MHA, and other formats without loss of spatial metadata "
                     "or patient information integrity."
@@ -169,7 +169,7 @@ MAIN_PRODUCTS = [
                 "slug": "workflow-management",
                 "short_description": "Reproducible research workflow creation and sharing",
                 "description": (
-                    "ViSERA's workflow management system allows researchers to design, save, "
+                    "Radiuma's workflow management system allows researchers to design, save, "
                     "share, and reuse analysis pipelines. Workflows connect individual "
                     "processing steps — from image loading and preprocessing to feature "
                     "extraction and machine learning — into reproducible, shareable sequences "
@@ -199,9 +199,9 @@ MAIN_PRODUCTS = [
 
 FAQ_ENTRIES = [
     {
-        "question": "What is the ViSERA license?",
+        "question": "What is the Radiuma license?",
         "answer": (
-            "ViSERA is free and open-source for research purposes.\n\n"
+            "Radiuma is free and open-source for research purposes.\n\n"
             "License: CC BY-NC-SA (Creative Commons Attribution-NonCommercial-ShareAlike). "
             "This means you may use, share, and adapt the software for non-commercial "
             "research purposes, provided you give appropriate credit and distribute "
@@ -210,21 +210,21 @@ FAQ_ENTRIES = [
         "order": 1,
     },
     {
-        "question": "How do I cite ViSERA in my research?",
+        "question": "How do I cite Radiuma in my research?",
         "answer": (
             "Please cite the following reference if you publish results obtained with "
-            "the help of ViSERA:\n\n"
+            "the help of Radiuma:\n\n"
             "M. R. Salmanpour, I. Shiri, M. Hosseinzadeh, H. Zaidi, S. Ashrafinia, "
-            "M. Oveisi, A. Rahmim. ViSERA: Visualized & Standardized Environment for "
+            "M. Oveisi, A. Rahmim. Radiuma: Visualized & Standardized Environment for "
             "Radiomics Analysis — A Shareable, Executable, and Reproducible Workflow "
             "Generator. Proc. IEEE Medical Imaging Conference, 2023."
         ),
         "order": 2,
     },
     {
-        "question": "Which operating systems does ViSERA support?",
+        "question": "Which operating systems does Radiuma support?",
         "answer": (
-            "ViSERA currently fully supports Windows 10 and above (64-bit). "
+            "Radiuma currently fully supports Windows 10 and above (64-bit). "
             "New versions to support macOS and Linux systems are under active development "
             "and coming soon. Follow our Discord or check the Downloads page for updates."
         ),
@@ -241,9 +241,9 @@ FAQ_ENTRIES = [
         "order": 4,
     },
     {
-        "question": "Is ViSERA suitable for clinical use?",
+        "question": "Is Radiuma suitable for clinical use?",
         "answer": (
-            "ViSERA is designed and intended exclusively for research purposes. "
+            "Radiuma is designed and intended exclusively for research purposes. "
             "It is not certified for clinical diagnostic use. Always consult with "
             "qualified medical professionals for clinical decisions."
         ),
@@ -252,7 +252,7 @@ FAQ_ENTRIES = [
     {
         "question": "Where can I get support or report issues?",
         "answer": (
-            "Support is available via email at support@tecvico.com and through our "
+            "Support is available via email at support@visera.ca and through our "
             "community Discord server. For bug reports and feature requests, please "
             "use the Discord forum or contact us directly by email."
         ),
@@ -262,16 +262,16 @@ FAQ_ENTRIES = [
 
 DOWNLOAD_ITEMS = [
     {
-        "name": "ViSERA Desktop",
+        "name": "Radiuma Desktop",
         "platform": "windows",
         "version": "1.0.0",
-        "download_url": "https://github.com/tecvico/visera/releases/latest/download/ViSERA-Setup.exe",
+        "download_url": "https://github.com/radiuma/radiuma/releases/latest/download/Radiuma-Setup.exe",
         "description": "Windows 10 and above (64-bit). Installer package.",
         "is_active": True,
         "order": 1,
     },
     {
-        "name": "ViSERA Desktop",
+        "name": "Radiuma Desktop",
         "platform": "macos",
         "version": "Coming Soon",
         "download_url": "#",
@@ -280,7 +280,7 @@ DOWNLOAD_ITEMS = [
         "order": 2,
     },
     {
-        "name": "ViSERA Desktop",
+        "name": "Radiuma Desktop",
         "platform": "linux",
         "version": "Coming Soon",
         "download_url": "#",
@@ -292,7 +292,7 @@ DOWNLOAD_ITEMS = [
 
 
 class Command(BaseCommand):
-    help = "Seed the database with initial Tecvico / ViSERA content from visera.ca"
+    help = "Seed the database with initial Radiuma / Radiuma content from visera.ca"
 
     def add_arguments(self, parser):
         parser.add_argument(

@@ -7,8 +7,8 @@ from apps.products.models import Article, ArticleSection, MainProduct, SubProduc
 class ProductViewsSetup(TestCase):
     def setUp(self):
         self.main_product = MainProduct.objects.create(
-            name="ViSERA",
-            slug="visera",
+            name="Radiuma",
+            slug="radiuma",
             short_description="Radiomics software",
             description="Full description.",
         )
@@ -57,17 +57,17 @@ class ProductOverviewViewTest(ProductViewsSetup):
 
 class MainProductDetailViewTest(ProductViewsSetup):
     def test_detail_returns_200(self):
-        url = reverse("products:main_product_detail", kwargs={"main_slug": "visera"})
+        url = reverse("products:main_product_detail", kwargs={"main_slug": "radiuma"})
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
 
     def test_detail_uses_correct_template(self):
-        url = reverse("products:main_product_detail", kwargs={"main_slug": "visera"})
+        url = reverse("products:main_product_detail", kwargs={"main_slug": "radiuma"})
         response = self.client.get(url)
         self.assertTemplateUsed(response, "products/main_detail.html")
 
     def test_detail_contains_product_in_context(self):
-        url = reverse("products:main_product_detail", kwargs={"main_slug": "visera"})
+        url = reverse("products:main_product_detail", kwargs={"main_slug": "radiuma"})
         response = self.client.get(url)
         self.assertEqual(response.context["main_product"], self.main_product)
 
@@ -79,7 +79,7 @@ class MainProductDetailViewTest(ProductViewsSetup):
     def test_inactive_product_returns_404(self):
         self.main_product.is_active = False
         self.main_product.save()
-        url = reverse("products:main_product_detail", kwargs={"main_slug": "visera"})
+        url = reverse("products:main_product_detail", kwargs={"main_slug": "radiuma"})
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
 
@@ -88,7 +88,7 @@ class SubProductDetailViewTest(ProductViewsSetup):
     def test_sub_detail_returns_200(self):
         url = reverse(
             "products:sub_product_detail",
-            kwargs={"main_slug": "visera", "sub_slug": "image-processing"},
+            kwargs={"main_slug": "radiuma", "sub_slug": "image-processing"},
         )
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
@@ -96,7 +96,7 @@ class SubProductDetailViewTest(ProductViewsSetup):
     def test_sub_detail_uses_correct_template(self):
         url = reverse(
             "products:sub_product_detail",
-            kwargs={"main_slug": "visera", "sub_slug": "image-processing"},
+            kwargs={"main_slug": "radiuma", "sub_slug": "image-processing"},
         )
         response = self.client.get(url)
         self.assertTemplateUsed(response, "products/sub_detail.html")
@@ -104,7 +104,7 @@ class SubProductDetailViewTest(ProductViewsSetup):
     def test_sub_detail_context_keys(self):
         url = reverse(
             "products:sub_product_detail",
-            kwargs={"main_slug": "visera", "sub_slug": "image-processing"},
+            kwargs={"main_slug": "radiuma", "sub_slug": "image-processing"},
         )
         response = self.client.get(url)
         self.assertIn("main_product", response.context)
@@ -115,7 +115,7 @@ class SubProductDetailViewTest(ProductViewsSetup):
     def test_sub_detail_articles_in_context(self):
         url = reverse(
             "products:sub_product_detail",
-            kwargs={"main_slug": "visera", "sub_slug": "image-processing"},
+            kwargs={"main_slug": "radiuma", "sub_slug": "image-processing"},
         )
         response = self.client.get(url)
         self.assertIn(self.article, list(response.context["articles"]))
@@ -123,7 +123,7 @@ class SubProductDetailViewTest(ProductViewsSetup):
     def test_nonexistent_sub_slug_returns_404(self):
         url = reverse(
             "products:sub_product_detail",
-            kwargs={"main_slug": "visera", "sub_slug": "does-not-exist"},
+            kwargs={"main_slug": "radiuma", "sub_slug": "does-not-exist"},
         )
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
