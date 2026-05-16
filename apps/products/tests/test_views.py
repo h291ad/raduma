@@ -135,3 +135,30 @@ class SubProductDetailViewTest(ProductViewsSetup):
         )
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
+
+
+class SubProductOlderVersionsViewTest(ProductViewsSetup):
+    def test_versions_returns_200(self):
+        from apps.products.models import SubProductVersion
+
+        SubProductVersion.objects.create(
+            sub_product=self.sub_product,
+            version="9.9",
+            is_featured_stable=True,
+            windows_download_url="https://example.com/w",
+            is_active=True,
+        )
+        SubProductVersion.objects.create(
+            sub_product=self.sub_product,
+            version="9.8",
+            is_featured_stable=False,
+            windows_download_url="https://example.com/w2",
+            is_active=True,
+        )
+        url = reverse(
+            "products:sub_product_versions",
+            kwargs={"main_slug": "radiuma", "sub_slug": "image-processing"},
+        )
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "products/sub_versions.html")

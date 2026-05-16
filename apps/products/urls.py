@@ -12,6 +12,11 @@ urlpatterns = [
         name="main_product_detail",
     ),
     path(
+        "<slug:main_slug>/<slug:sub_slug>/versions/",
+        views.SubProductOlderVersionsView.as_view(),
+        name="sub_product_versions",
+    ),
+    path(
         "<slug:main_slug>/<slug:sub_slug>/",
         views.SubProductDetailView.as_view(),
         name="sub_product_detail",

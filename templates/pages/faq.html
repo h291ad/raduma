@@ -45,7 +45,7 @@
           aria-labelledby="faq-question-{{ entry.pk }}"
           hidden
         >
-          <p>{{ entry.answer }}</p>
+          <div class="rich-content">{{ entry.rendered_answer }}</div>
         </div>
       </div>
       {% endfor %}

@@ -226,7 +226,7 @@ FAQ_ENTRIES = [
         "answer": (
             "Radiuma currently fully supports Windows 10 and above (64-bit). "
             "New versions to support macOS and Linux systems are under active development "
-            "and coming soon. Follow our Discord or check the Downloads page for updates."
+            "and coming soon. Follow our Discord or check each product module page for updates."
         ),
         "order": 3,
     },

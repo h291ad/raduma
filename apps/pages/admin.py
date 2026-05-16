@@ -23,7 +23,8 @@ class FAQEntryAdmin(admin.ModelAdmin):
     search_fields = ("question", "answer")
     list_editable = ("order", "is_active")
     fieldsets = (
-        (None, {"fields": ("question", "answer")}),
+        (None, {"fields": ("question",)}),
+        ("Answer", {"fields": ("answer_format", "answer")}),
         ("Settings", {"fields": ("order", "is_active")}),
     )
 
