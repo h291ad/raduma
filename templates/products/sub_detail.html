@@ -44,7 +44,7 @@
 
         <div class="sub-product-desc glass-card fade-in">
           <h2>About {{ sub_product.name }}</h2>
-          <div class="rich-content">{{ sub_product.rendered_description }}</div>
+          <div class="rich-content" data-readmore="220">{{ sub_product.rendered_description }}</div>
         </div>
 
         {% if show_releases_section %}
@@ -154,19 +154,52 @@
           <div class="articles-list">
             {% for article in articles %}
             <article class="article-card glass-card fade-in" aria-labelledby="article-{{ article.pk }}-title">
+              {% if article.badge %}<div class="article-card-header"><div class="section-badge article-badge">{{ article.badge }}</div></div>{% endif %}
               <h3 class="article-title" id="article-{{ article.pk }}-title">{{ article.title }}</h3>
-              <div class="article-description rich-content">{{ article.rendered_description }}</div>
+              <div class="article-description rich-content" data-readmore="260">{{ article.rendered_description }}</div>
               {% if article.sections.all %}
               <div class="article-sections">
                 <dl class="article-sections-list">
                   {% for section in article.sections.all %}
                   <div class="article-section-item">
                     <dt class="section-key">{{ section.title }}</dt>
-                    <dd class="section-value rich-content">{{ section.rendered_value }}</dd>
+                    <dd class="section-value rich-content" data-readmore="160">{{ section.rendered_value }}</dd>
                   </div>
                   {% endfor %}
                 </dl>
               </div>
+              {% endif %}
+              {% if article.citations.all %}
+              <div class="article-citations" id="article-{{ article.pk }}-citations">
+                <h4 class="article-citations-title">Citations</h4>
+                <ol class="article-citations-list">
+                  {% for citation in article.citations.all %}
+                  <li class="article-citation-item">
+                    <span class="citation-text">{{ citation.text }}</span>
+                    {% if citation.url %}
+                    <a href="{{ citation.url }}" class="citation-link" target="_blank" rel="noopener noreferrer" aria-label="Open citation source">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M7 3H3a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1V9M10 2h4m0 0v4m0-4L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                    {% endif %}
+                  </li>
+                  {% endfor %}
+                </ol>
+              </div>
+              {% endif %}
+              {% if article.citation_count_display is not None %}
+              {% if article.citations.exists %}
+              <a href="#article-{{ article.pk }}-citations" class="citation-count-badge" aria-label="{{ article.citation_count_display }} citation{{ article.citation_count_display|pluralize }}">
+                <span class="citation-count-number">{{ article.citation_count_display }}</span>
+                <span class="citation-count-label">cited</span>
+              </a>
+              {% else %}
+              <div class="citation-count-badge" aria-label="{{ article.citation_count_display }} citation{{ article.citation_count_display|pluralize }}">
+                <span class="citation-count-number">{{ article.citation_count_display }}</span>
+                <span class="citation-count-label">cited</span>
+              </div>
+              {% endif %}
               {% endif %}
             </article>
             {% endfor %}

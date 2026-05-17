@@ -35,7 +35,7 @@
         <div class="product-overview-body">
           <h2 class="product-overview-title">{{ product.name }}</h2>
           <p class="product-overview-short">{{ product.short_description }}</p>
-          <p class="product-overview-desc">{{ product.description }}</p>
+          <p class="product-overview-desc" data-readmore="110">{{ product.description }}</p>
           <a href="{{ product.get_absolute_url }}" class="btn-primary">Explore {{ product.name }}</a>
         </div>
         {% with subs=product.sub_products.all %}

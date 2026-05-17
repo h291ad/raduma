@@ -1,6 +1,13 @@
 from django.contrib import admin
 
-from .models import Article, ArticleSection, MainProduct, SubProduct, SubProductVersion
+from .models import Article, ArticleCitation, ArticleSection, MainProduct, SubProduct, SubProductVersion
+
+
+class ArticleCitationInline(admin.TabularInline):
+    model = ArticleCitation
+    extra = 1
+    fields = ("text", "url", "order")
+    ordering = ("order",)
 
 
 class ArticleSectionInline(admin.TabularInline):
@@ -13,7 +20,7 @@ class ArticleSectionInline(admin.TabularInline):
 class ArticleInline(admin.StackedInline):
     model = Article
     extra = 0
-    fields = ("title", "description", "order")
+    fields = ("badge", "title", "description", "order")
     ordering = ("order",)
     show_change_link = True
 
@@ -39,7 +46,7 @@ class SubProductVersionInline(admin.TabularInline):
 class SubProductInline(admin.StackedInline):
     model = SubProduct
     extra = 0
-    fields = ("name", "slug", "distribution", "short_description", "image", "order", "is_active")
+    fields = ("name", "slug", "distribution", "short_description", "image", "logo", "show_on_homepage", "homepage_order", "order", "is_active")
     ordering = ("order",)
     show_change_link = True
     prepopulated_fields = {"slug": ("name",)}
@@ -67,20 +74,23 @@ class SubProductAdmin(admin.ModelAdmin):
         "name",
         "main_product",
         "distribution",
+        "show_on_homepage",
+        "homepage_order",
         "order",
         "is_active",
         "created_at",
     )
-    list_filter = ("is_active", "distribution", "main_product")
+    list_filter = ("is_active", "distribution", "main_product", "show_on_homepage")
     search_fields = ("name", "description", "main_product__name")
     prepopulated_fields = {"slug": ("name",)}
-    list_editable = ("order", "is_active")
+    list_editable = ("order", "is_active", "show_on_homepage", "homepage_order")
     raw_id_fields = ("main_product",)
     inlines = [ArticleInline, SubProductVersionInline]
     fieldsets = (
         (None, {"fields": ("main_product", "name", "slug", "distribution", "short_description")}),
         ("Description", {"fields": ("description_format", "description")}),
-        ("Media", {"fields": ("image",)}),
+        ("Media", {"fields": ("image", "logo")}),
+        ("Homepage", {"fields": ("show_on_homepage", "homepage_order")}),
         ("Settings", {"fields": ("order", "is_active")}),
     )
 
@@ -92,10 +102,11 @@ class ArticleAdmin(admin.ModelAdmin):
     search_fields = ("title", "description")
     list_editable = ("order",)
     raw_id_fields = ("sub_product",)
-    inlines = [ArticleSectionInline]
+    inlines = [ArticleSectionInline, ArticleCitationInline]
     fieldsets = (
-        (None, {"fields": ("sub_product", "title")}),
+        (None, {"fields": ("sub_product", "badge", "title")}),
         ("Description", {"fields": ("description_format", "description")}),
+        ("Citation Badge", {"fields": ("citation_count_display",), "description": "Set a number to show the dashed citation circle badge at the bottom-right of the article card. Leave blank to hide it."}),
         ("Settings", {"fields": ("order",)}),
     )
 

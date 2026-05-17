@@ -43,7 +43,7 @@
         {% endif %}
       </div>
       <div class="product-detail-text">
-        <div class="product-detail-desc rich-content">{{ main_product.rendered_description }}</div>
+        <div class="product-detail-desc rich-content" data-readmore="220">{{ main_product.rendered_description }}</div>
       </div>
     </div>
   </div>
@@ -71,7 +71,7 @@
         {% endif %}
         <div class="subproduct-card-body">
           <h3 class="subproduct-card-title">{{ sub.name }}</h3>
-          <p class="subproduct-card-desc">{{ sub.short_description }}</p>
+          <p class="subproduct-card-desc" data-readmore="88">{{ sub.short_description }}</p>
           <span class="subproduct-card-link">
             Learn More
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">

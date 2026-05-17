@@ -3,7 +3,7 @@
   <div class="navbar-container">
 
     <a href="{% url 'pages:home' %}" class="navbar-brand" aria-label="Radiuma home">
-      <span class="brand-icon">R</span>
+      <img src="{% static 'images/favicon-180.png' %}" alt="" class="brand-icon" width="34" height="34" aria-hidden="true" />
       <span class="brand-name">Radiuma</span>
     </a>
 
@@ -68,7 +68,7 @@
 
         <li class="nav-item">
           <a href="{% url 'pages:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">
-            What is Radiuma
+            About
           </a>
         </li>
 
