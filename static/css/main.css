@@ -345,6 +345,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 26px;
   height: 26px;
   border-radius: 8px;
+  border: 1px solid #c4b5fd;
   object-fit: cover;
   display: block;
   flex-shrink: 0;

@@ -3,6 +3,27 @@ from django.db import models
 from apps.core.utils import CONTENT_FORMAT_CHOICES, FORMAT_MARKDOWN, FORMAT_PLAIN, render_content
 
 
+class HeroSection(models.Model):
+    badge = models.CharField(max_length=200, blank=True, help_text="Small label above the title (e.g. 'Developing since 2021').")
+    title = models.CharField(max_length=300, blank=True, help_text="Main title line (e.g. 'Radiuma,').")
+    title_highlight = models.CharField(max_length=300, blank=True, help_text="Second title line shown in gradient colour (e.g. 'A Powerful Workflow Generator').")
+    subtitle = models.CharField(max_length=500, blank=True, help_text="Short line below the title (e.g. 'for Standardized Radiomics Analysis…').")
+    description = models.TextField(blank=True, help_text="Longer paragraph below the subtitle.")
+    primary_cta_text = models.CharField(max_length=100, blank=True, help_text="Primary button label.")
+    primary_cta_url = models.CharField(max_length=300, blank=True, help_text="Primary button URL (relative or absolute).")
+    secondary_cta_text = models.CharField(max_length=100, blank=True, help_text="Secondary (ghost) button label.")
+    secondary_cta_url = models.CharField(max_length=300, blank=True, help_text="Secondary (ghost) button URL.")
+    image = models.ImageField(upload_to="hero/", blank=True, null=True, help_text="App preview screenshot shown on the right.")
+    image_alt = models.CharField(max_length=300, blank=True, help_text="Alt text for the preview image.")
+
+    class Meta:
+        verbose_name = "Hero Section"
+        verbose_name_plural = "Hero Section"
+
+    def __str__(self):
+        return "Hero Section"
+
+
 class HomepageSection(models.Model):
     TYPE_FEATURES = "features"
     TYPE_SCREENSHOTS = "screenshots"

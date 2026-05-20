@@ -16,29 +16,35 @@
   </div>
   <div class="container hero-content">
     <div class="hero-text">
-      <div class="hero-badge">Developing since 2021</div>
-      <h1 class="hero-title" id="hero-heading">
-        Radiuma,
-        <br />
-        <span class="gradient-text">A Powerful Workflow Generator</span>
-      </h1>
-      <p class="hero-subtitle">
-        for Standardized Radiomics Analysis and Medical Image Visualization
-      </p>
-      <p class="hero-description">
-        Radiuma is a free, open-source software specialized for visualization, processing,
-        segmentation, registration, fusion and analysis of medical and biomedical images,
-        including radiomics and machine learning analysis.
-      </p>
-      <div class="hero-actions">
-        <a href="{% url 'products:overview' %}" class="btn-primary">Get Radiuma</a>
-        <a href="{% url 'pages:about' %}" class="btn-ghost">About Radiuma</a>
-      </div>
+      {% if hero %}
+        {% if hero.badge %}<div class="hero-badge">{{ hero.badge }}</div>{% endif %}
+        {% if hero.title or hero.title_highlight %}
+        <h1 class="hero-title" id="hero-heading">
+          {% if hero.title %}{{ hero.title }}{% endif %}
+          {% if hero.title and hero.title_highlight %}<br />{% endif %}
+          {% if hero.title_highlight %}<span class="gradient-text">{{ hero.title_highlight }}</span>{% endif %}
+        </h1>
+        {% endif %}
+        {% if hero.subtitle %}<p class="hero-subtitle">{{ hero.subtitle }}</p>{% endif %}
+        {% if hero.description %}<p class="hero-description">{{ hero.description }}</p>{% endif %}
+        {% if hero.primary_cta_text or hero.secondary_cta_text %}
+        <div class="hero-actions">
+          {% if hero.primary_cta_text %}<a href="{{ hero.primary_cta_url }}" class="btn-primary">{{ hero.primary_cta_text }}</a>{% endif %}
+          {% if hero.secondary_cta_text %}<a href="{{ hero.secondary_cta_url }}" class="btn-ghost">{{ hero.secondary_cta_text }}</a>{% endif %}
+        </div>
+        {% endif %}
+      {% endif %}
     </div>
+    {% if hero and hero.image or not hero %}
     <div class="hero-app-preview fade-in">
       <div class="hero-app-preview-glow" aria-hidden="true"></div>
+      {% if hero and hero.image %}
+      <img src="{{ hero.image.url }}" alt="{{ hero.image_alt }}" loading="eager" />
+      {% elif not hero %}
       <img src="{% static 'images/screenshot-1.jpg' %}" alt="Radiuma application — main workflow view" loading="eager" />
+      {% endif %}
     </div>
+    {% endif %}
   </div>
 </section>
 

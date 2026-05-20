@@ -188,16 +188,16 @@
                 </ol>
               </div>
               {% endif %}
-              {% if article.citation_count_display is not None %}
+              {% if article.citation_count_display is not None or article.citation_count_label %}
               {% if article.citations.exists %}
-              <a href="#article-{{ article.pk }}-citations" class="citation-count-badge" aria-label="{{ article.citation_count_display }} citation{{ article.citation_count_display|pluralize }}">
-                <span class="citation-count-number">{{ article.citation_count_display }}</span>
-                <span class="citation-count-label">cited</span>
+              <a href="#article-{{ article.pk }}-citations" class="citation-count-badge" aria-label="{% if article.citation_count_display %}{{ article.citation_count_display }} {% endif %}{% if article.citation_count_label %}{{ article.citation_count_label }}{% endif %}">
+                {% if article.citation_count_display is not None %}<span class="citation-count-number">{{ article.citation_count_display }}</span>{% endif %}
+                {% if article.citation_count_label %}<span class="citation-count-label">{{ article.citation_count_label }}</span>{% endif %}
               </a>
               {% else %}
-              <div class="citation-count-badge" aria-label="{{ article.citation_count_display }} citation{{ article.citation_count_display|pluralize }}">
-                <span class="citation-count-number">{{ article.citation_count_display }}</span>
-                <span class="citation-count-label">cited</span>
+              <div class="citation-count-badge" aria-label="{% if article.citation_count_display %}{{ article.citation_count_display }} {% endif %}{% if article.citation_count_label %}{{ article.citation_count_label }}{% endif %}">
+                {% if article.citation_count_display is not None %}<span class="citation-count-number">{{ article.citation_count_display }}</span>{% endif %}
+                {% if article.citation_count_label %}<span class="citation-count-label">{{ article.citation_count_label }}</span>{% endif %}
               </div>
               {% endif %}
               {% endif %}

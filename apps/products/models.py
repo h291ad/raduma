@@ -139,7 +139,13 @@ class Article(models.Model):
     citation_count_display = models.PositiveSmallIntegerField(
         null=True,
         blank=True,
-        help_text="Optional number shown in the dashed citation circle badge at the bottom of the article card. Leave blank to hide the badge.",
+        help_text="Optional number shown in the dashed citation circle badge. Leave blank to show an empty circle (if a label is set) or hide the badge entirely.",
+    )
+    citation_count_label = models.CharField(
+        max_length=50,
+        blank=True,
+        default="",
+        help_text="Optional label shown below the number in the citation circle badge (e.g. 'cited'). Leave blank to show no label.",
     )
     order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
