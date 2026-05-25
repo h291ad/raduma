@@ -71,6 +71,14 @@
           </a>
         </li>
 
+        {% for page in nav_custom_pages %}
+        <li class="nav-item">
+          <a href="{% url 'pages:custom_page' slug=page.slug %}" class="nav-link {% if request.resolver_match.url_name == 'custom_page' and request.resolver_match.kwargs.slug == page.slug %}active{% endif %}">
+            {{ page.nav_label }}
+          </a>
+        </li>
+        {% endfor %}
+
         <li class="nav-item">
           <a href="{% url 'pages:faq' %}" class="nav-link {% if request.resolver_match.url_name == 'faq' %}active{% endif %}">
             FAQ
