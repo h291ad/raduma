@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from apps.core.models import SiteContact
 from apps.pages.models import DownloadItem, FAQEntry, HeroSection, HomepageSection, HomepageSectionItem
 from apps.products.models import Article, ArticleSection, MainProduct, SubProduct
 
@@ -254,9 +255,9 @@ FAQ_ENTRIES = [
     {
         "question": "Where can I get support or report issues?",
         "answer": (
-            "Support is available via email at support@radiuma.com and through our "
-            "community Discord server. For bug reports and feature requests, please "
-            "use the Discord forum or contact us directly by email."
+            "Support is available via email and through our community Discord server "
+            "(see the Contact page for current details). For bug reports and feature "
+            "requests, please use the Discord forum or contact us directly by email."
         ),
         "order": 6,
     },
@@ -402,6 +403,7 @@ class Command(BaseCommand):
         self._seed_downloads()
         self._seed_homepage_sections()
         self._seed_hero()
+        self._seed_site_contact()
 
         self.stdout.write(self.style.SUCCESS("Content seeded successfully."))
 
@@ -540,3 +542,38 @@ class Command(BaseCommand):
                 setattr(hero, field, value)
             hero.save()
             self.stdout.write("  Updated hero section")
+
+    def _seed_site_contact(self):
+        contact, created = SiteContact.objects.get_or_create(
+            pk=1,
+            defaults={
+                "support_email": "support@radiuma.com",
+                "discord_url": "https://discord.gg/9XxA6pV9hb",
+                "email_card_description": "For direct software support:",
+                "discord_card_description": "Join for community support and announcements.",
+                "office_address": (
+                    "BC Cancer Research Center\n"
+                    "675 West 10th Ave, Office 6-112\n"
+                    "Vancouver, BC, V5Z 1L3\n"
+                    "Canada"
+                ),
+            },
+        )
+        if not created:
+            updates = {
+                "support_email": "support@radiuma.com",
+                "discord_url": "https://discord.gg/9XxA6pV9hb",
+                "email_card_description": "For direct software support:",
+                "discord_card_description": "Join for community support and announcements.",
+                "office_address": (
+                    "BC Cancer Research Center\n"
+                    "675 West 10th Ave, Office 6-112\n"
+                    "Vancouver, BC, V5Z 1L3\n"
+                    "Canada"
+                ),
+            }
+            for field, value in updates.items():
+                setattr(contact, field, value)
+            contact.save()
+        action = "Created" if created else "Updated"
+        self.stdout.write(f"  {action} site contact")

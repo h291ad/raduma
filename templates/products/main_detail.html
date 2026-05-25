@@ -31,23 +31,35 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="product-desc-heading">
+<section class="section main-product-layout" aria-labelledby="product-desc-heading">
   <div class="container">
-    <div class="product-detail-intro glass-card fade-in">
-      <h2 class="sr-only" id="product-desc-heading">About {{ main_product.name }}</h2>
-      <div class="product-detail-image">
-        {% if main_product.image %}
-        <img src="{{ main_product.image.url }}" alt="{{ main_product.name }}" loading="lazy" />
-        {% else %}
-        <img src="{% static 'images/logo.png' %}" alt="{{ main_product.name }} logo" loading="lazy" class="product-logo-img" />
-        {% endif %}
+    <div class="main-product-main">
+      <div class="product-detail-intro glass-card fade-in">
+        <div class="product-detail-image">
+          {% if main_product.image %}
+          <img src="{{ main_product.image.url }}" alt="{{ main_product.name }}" loading="lazy" />
+          {% else %}
+          <img src="{% static 'images/logo.png' %}" alt="{{ main_product.name }} logo" loading="lazy" class="product-logo-img" />
+          {% endif %}
+        </div>
+        <div class="product-detail-text">
+          <h2 id="product-desc-heading">About {{ main_product.name }}</h2>
+          <div class="product-detail-desc rich-content" data-readmore="220">{{ main_product.rendered_description }}</div>
+        </div>
       </div>
-      <div class="product-detail-text">
-        <div class="product-detail-desc rich-content" data-readmore="220">{{ main_product.rendered_description }}</div>
-      </div>
+
+      {% include "products/_releases_section.html" %}
     </div>
   </div>
 </section>
+
+{% if articles %}
+<section class="section" aria-label="Product articles">
+  <div class="container">
+    {% include "products/_article_list.html" %}
+  </div>
+</section>
+{% endif %}
 
 {% with subs=main_product.sub_products.all %}
 {% if subs %}

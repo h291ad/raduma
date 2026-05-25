@@ -47,3 +47,4 @@ venv.bak/
 
 media/
 staticfiles/
+*.DS_Store

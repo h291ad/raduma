@@ -83,6 +83,18 @@ class MainProductDetailViewTest(ProductViewsSetup):
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
 
+    def test_detail_articles_in_context(self):
+        main_article = Article.objects.create(
+            main_product=self.main_product,
+            title="Overview",
+            description="Main product article.",
+        )
+        url = reverse("products:main_product_detail", kwargs={"main_slug": "radiuma"})
+        response = self.client.get(url)
+        self.assertIn("articles", response.context)
+        self.assertIn(main_article, list(response.context["articles"]))
+        self.assertNotIn(self.article, list(response.context["articles"]))
+
 
 class SubProductDetailViewTest(ProductViewsSetup):
     def test_sub_detail_returns_200(self):
@@ -161,4 +173,40 @@ class SubProductOlderVersionsViewTest(ProductViewsSetup):
         )
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, "products/sub_versions.html")
+        self.assertTemplateUsed(response, "products/versions_archive.html")
+
+    def test_main_versions_returns_200(self):
+        from apps.products.models import SubProductVersion
+
+        SubProductVersion.objects.create(
+            main_product=self.main_product,
+            version="9.9",
+            is_featured_stable=True,
+            windows_download_url="https://example.com/win.exe",
+            is_active=True,
+        )
+        SubProductVersion.objects.create(
+            main_product=self.main_product,
+            version="9.8",
+            is_active=True,
+        )
+        url = reverse(
+            "products:main_product_versions",
+            kwargs={"main_slug": "radiuma"},
+        )
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "products/versions_archive.html")
+
+    def test_main_detail_releases_in_context(self):
+        from apps.products.models import SubProductVersion
+
+        SubProductVersion.objects.create(
+            main_product=self.main_product,
+            version="1.0",
+            windows_download_url="https://example.com/win.exe",
+            is_active=True,
+        )
+        url = reverse("products:main_product_detail", kwargs={"main_slug": "radiuma"})
+        response = self.client.get(url)
+        self.assertTrue(response.context["show_releases_section"])

@@ -1,0 +1,7 @@
+{% if site_contact.has_office_address %}
+<address class="{{ address_class|default:'footer-address' }}">
+  {% for line in site_contact.office_address_lines %}
+  <p>{{ line }}</p>
+  {% endfor %}
+</address>
+{% endif %}

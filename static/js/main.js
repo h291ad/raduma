@@ -77,7 +77,7 @@ function initMegaMenu() {
     hideTimer = setTimeout(() => {
       productsItem.classList.remove('open');
       trigger.setAttribute('aria-expanded', 'false');
-    }, 180);
+    }, 420);
   }
 
   productsItem.addEventListener('mouseenter', openMenu);
