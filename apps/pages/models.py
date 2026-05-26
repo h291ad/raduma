@@ -41,6 +41,7 @@ class HomepageSection(models.Model):
     TYPE_FEATURES = "features"
     TYPE_SCREENSHOTS = "screenshots"
     TYPE_PRODUCTS = "products"
+    TYPE_PRODUCTS_CATALOG = "products_catalog"
     TYPE_PROBLEMS = "problems"
     TYPE_ABOUT_STRIP = "about_strip"
     TYPE_SUPPORTERS = "supporters"
@@ -49,12 +50,13 @@ class HomepageSection(models.Model):
         (TYPE_FEATURES, "Features"),
         (TYPE_SCREENSHOTS, "Screenshots Gallery"),
         (TYPE_PRODUCTS, "Products"),
+        (TYPE_PRODUCTS_CATALOG, "Products with Sub-products"),
         (TYPE_PROBLEMS, "Problems / Value Proposition"),
         (TYPE_ABOUT_STRIP, "About Strip"),
         (TYPE_SUPPORTERS, "Supporters"),
     ]
 
-    section_type = models.CharField(max_length=30, choices=TYPE_CHOICES, unique=True)
+    section_type = models.CharField(max_length=30, choices=TYPE_CHOICES)
     badge = models.CharField(max_length=100, blank=True)
     title = models.CharField(max_length=300, blank=True)
     description = models.TextField(blank=True)
@@ -77,6 +79,7 @@ class HomepageSectionItem(models.Model):
     icon = models.CharField(max_length=20, blank=True, help_text="Emoji or short symbol (e.g. ⚗️).")
     title = models.CharField(max_length=300, blank=True)
     content = models.TextField(blank=True)
+    url = models.CharField(max_length=300, blank=True, help_text="Optional link; makes this item clickable.")
     image = models.ImageField(upload_to="homepage/items/", blank=True, null=True, help_text="Logo or image (used for Supporters cards).")
     order = models.PositiveIntegerField(default=0)
 
@@ -134,7 +137,7 @@ class AboutSectionItem(models.Model):
     badge = models.CharField(max_length=100, blank=True)
     title = models.CharField(max_length=300, blank=True)
     content = models.TextField(blank=True, help_text="Description text or link label for History links.")
-    url = models.URLField(blank=True, help_text="Used for History block links.")
+    url = models.CharField(max_length=300, blank=True, help_text="Optional link; makes this item clickable.")
     image = models.ImageField(upload_to="about/", blank=True, null=True)
     image_alt = models.CharField(max_length=200, blank=True)
     is_featured = models.BooleanField(default=False, help_text="Mark as featured item (e.g. large screenshot).")
@@ -267,6 +270,7 @@ class CustomPageSection(models.Model):
     TYPE_FEATURES = "features"
     TYPE_SCREENSHOTS = "screenshots"
     TYPE_PRODUCTS = "products"
+    TYPE_PRODUCTS_CATALOG = "products_catalog"
     TYPE_PROBLEMS = "problems"
     TYPE_SUPPORTERS = "supporters"
     TYPE_ABOUT_STRIP = "about_strip"
@@ -281,6 +285,7 @@ class CustomPageSection(models.Model):
         (TYPE_FEATURES, "Features Grid"),
         (TYPE_SCREENSHOTS, "Screenshots Gallery"),
         (TYPE_PRODUCTS, "Products Grid"),
+        (TYPE_PRODUCTS_CATALOG, "Products with Sub-products"),
         (TYPE_PROBLEMS, "Problems / Value Proposition"),
         (TYPE_SUPPORTERS, "Supporters"),
         (TYPE_ABOUT_STRIP, "About Strip"),
@@ -315,13 +320,18 @@ class CustomPageSection(models.Model):
 
 
 class CustomPageSectionItem(models.Model):
+    page = models.ForeignKey(
+        CustomPage,
+        on_delete=models.CASCADE,
+        related_name="section_items",
+    )
     section = models.ForeignKey(CustomPageSection, on_delete=models.CASCADE, related_name="items")
     icon = models.CharField(max_length=20, blank=True)
     badge = models.CharField(max_length=100, blank=True)
     title = models.CharField(max_length=300, blank=True)
     content = models.TextField(blank=True)
     content_format = models.CharField(max_length=20, choices=CONTENT_FORMAT_CHOICES, default=FORMAT_PLAIN)
-    url = models.URLField(blank=True)
+    url = models.CharField(max_length=300, blank=True, help_text="Optional link; makes this item clickable.")
     image = models.ImageField(upload_to="pages/custom/", blank=True, null=True)
     image_alt = models.CharField(max_length=200, blank=True)
     is_featured = models.BooleanField(default=False)
@@ -335,6 +345,11 @@ class CustomPageSectionItem(models.Model):
     @property
     def rendered_content(self):
         return render_content(self.content, self.content_format)
+
+    def save(self, *args, **kwargs):
+        if self.section_id:
+            self.page_id = self.section.page_id
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.section} › {self.title or self.icon or '(item)'}"

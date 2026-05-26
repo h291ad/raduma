@@ -76,16 +76,17 @@ class SubProductInline(admin.StackedInline):
 
 @admin.register(MainProduct)
 class MainProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "order", "is_active", "created_at")
-    list_filter = ("is_active",)
+    list_display = ("name", "show_on_homepage", "homepage_order", "order", "is_active", "created_at")
+    list_filter = ("is_active", "show_on_homepage")
     search_fields = ("name", "description")
     prepopulated_fields = {"slug": ("name",)}
-    list_editable = ("order", "is_active")
+    list_editable = ("order", "is_active", "show_on_homepage", "homepage_order")
     inlines = [MainProductArticleInline, MainProductVersionInline, SubProductInline]
     fieldsets = (
         (None, {"fields": ("name", "slug", "short_description", "distribution")}),
         ("Description", {"fields": ("description_format", "description")}),
         ("Media", {"fields": ("image",)}),
+        ("Homepage", {"fields": ("show_on_homepage", "homepage_order")}),
         ("Settings", {"fields": ("order", "is_active")}),
     )
 
