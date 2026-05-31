@@ -20,12 +20,12 @@
         <td>
           {% if cell.url %}
             {% if cell.icon %}
-            <a href="{{ cell.url }}" class="versions-table-link">
+            <a href="{{ cell.url }}" class="versions-table-link"{% if cell.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
               <img src="{% static cell.icon %}" alt="" width="22" height="22" class="versions-table-icon" aria-hidden="true" />
               <span class="sr-only">{{ cell.label }}</span>
             </a>
             {% else %}
-            <a href="{{ cell.url }}" class="versions-table-text-link" rel="noopener noreferrer">Source</a>
+            <a href="{{ cell.url }}" class="versions-table-text-link"{% if cell.external %} target="_blank" rel="noopener noreferrer"{% endif %}>Source</a>
             {% endif %}
           {% else %}
           <span class="versions-na">—</span>

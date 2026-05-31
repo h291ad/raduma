@@ -7,6 +7,11 @@ app_name = "products"
 urlpatterns = [
     path("", views.ProductOverviewView.as_view(), name="overview"),
     path(
+        "releases/<int:version_id>/<slug:asset>/download/",
+        views.ReleaseAssetDownloadView.as_view(),
+        name="release_asset_download",
+    ),
+    path(
         "<slug:main_slug>/",
         views.MainProductDetailView.as_view(),
         name="main_product_detail",
