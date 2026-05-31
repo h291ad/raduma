@@ -36,6 +36,16 @@ class MainProduct(models.Model):
         default=DISTRIBUTION_INSTALLABLE,
         help_text="Only affects how releases appear on the public site.",
     )
+    package_resource_button_text = models.CharField(
+        max_length=100,
+        default="PyPI",
+        help_text="Label for the package resource button on package releases.",
+    )
+    package_source_button_text = models.CharField(
+        max_length=100,
+        default="Source",
+        help_text="Label for the source code button on package releases.",
+    )
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
     show_on_homepage = models.BooleanField(default=False, help_text="Display this product in the homepage Products section.")
@@ -98,6 +108,16 @@ class SubProduct(models.Model):
         choices=DISTRIBUTION_CHOICES,
         default=DISTRIBUTION_INSTALLABLE,
         help_text="Only affects how releases appear on the public site.",
+    )
+    package_resource_button_text = models.CharField(
+        max_length=100,
+        default="PyPI",
+        help_text="Label for the package resource button on package releases.",
+    )
+    package_source_button_text = models.CharField(
+        max_length=100,
+        default="Source",
+        help_text="Label for the source code button on package releases.",
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -50,9 +50,9 @@
   {% for ver in archive_versions %}
   <li class="versions-package-card glass-card fade-in">
     <div class="versions-package-head">
-      <span class="download-version">v{{ ver.version }}</span>
+      <span class="download-version">{{ ver.version }}</span>
       {% if ver.package_resource_url %}
-      <a href="{{ ver.package_resource_url }}" class="btn-ghost btn--sm" target="_blank" rel="noopener noreferrer">Open</a>
+      <a href="{{ ver.package_resource_url }}" class="btn-ghost btn--sm" target="_blank" rel="noopener noreferrer">{{ package_resource_button_text }}</a>
       {% endif %}
     </div>
     {% if ver.release_notes %}

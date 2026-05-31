@@ -98,6 +98,7 @@ class AboutSection(models.Model):
     TYPE_GRID = "grid"
     TYPE_HISTORY = "history"
     TYPE_CUSTOM = "custom"
+    TYPE_SUPPORTERS = "supporters"
 
     TYPE_CHOICES = [
         (TYPE_HERO, "Hero"),
@@ -105,6 +106,7 @@ class AboutSection(models.Model):
         (TYPE_GRID, "Grid Cards"),
         (TYPE_HISTORY, "History Block"),
         (TYPE_CUSTOM, "Custom Content"),
+        (TYPE_SUPPORTERS, "Supporters"),
     ]
 
     section_type = models.CharField(max_length=30, choices=TYPE_CHOICES, default=TYPE_CUSTOM)
@@ -134,11 +136,17 @@ class AboutSection(models.Model):
 
 class AboutSectionItem(models.Model):
     section = models.ForeignKey(AboutSection, on_delete=models.CASCADE, related_name="items")
+    icon = models.CharField(max_length=20, blank=True, help_text="Emoji or short symbol (e.g. ⚗️).")
     badge = models.CharField(max_length=100, blank=True)
     title = models.CharField(max_length=300, blank=True)
     content = models.TextField(blank=True, help_text="Description text or link label for History links.")
     url = models.CharField(max_length=300, blank=True, help_text="Optional link; makes this item clickable.")
-    image = models.ImageField(upload_to="about/", blank=True, null=True)
+    image = models.ImageField(
+        upload_to="about/items/",
+        blank=True,
+        null=True,
+        help_text="Logo or image (used for Supporters cards).",
+    )
     image_alt = models.CharField(max_length=200, blank=True)
     is_featured = models.BooleanField(default=False, help_text="Mark as featured item (e.g. large screenshot).")
     order = models.PositiveIntegerField(default=0)
@@ -149,7 +157,7 @@ class AboutSectionItem(models.Model):
         verbose_name_plural = "About Section Items"
 
     def __str__(self):
-        return f"{self.section} › {self.title or self.badge or '(item)'}"
+        return f"{self.section} › {self.title or self.icon or self.badge or '(item)'}"
 
 
 class ContactSubmission(models.Model):

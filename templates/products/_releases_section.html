@@ -34,7 +34,7 @@
           {% endif %}
         </div>
         <span class="sub-dl-platform">{{ cell.label }}</span>
-        <span class="download-version">v{{ featured_version.version }}</span>
+        <span class="download-version">{{ featured_version.version }}</span>
         <a href="{{ cell.url }}" class="btn-primary btn--sm"{% if cell.label == "Source code" %} target="_blank" rel="noopener noreferrer"{% endif %}>{% if cell.label == "Source code" %}Source{% else %}Download{% endif %}</a>
       </div>
       {% endfor %}
@@ -72,7 +72,7 @@
     {% for ver in package_versions %}
     <li class="pkg-version-row">
       <div class="pkg-version-meta">
-        <span class="download-version">v{{ ver.version }}</span>
+        <span class="download-version">{{ ver.version }}</span>
         {% if ver.is_featured_stable %}
         <span class="release-channel-label release-channel-label--stable pkg-stable-inline">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -84,10 +84,10 @@
       </div>
       <div class="pkg-version-actions">
         {% if ver.package_resource_url %}
-        <a href="{{ ver.package_resource_url }}" class="btn-primary btn--sm" target="_blank" rel="noopener noreferrer">Open</a>
+        <a href="{{ ver.package_resource_url }}" class="btn-primary btn--sm" target="_blank" rel="noopener noreferrer">{{ package_resource_button_text }}</a>
         {% endif %}
         {% if ver.source_code_url %}
-        <a href="{{ ver.source_code_url }}" class="btn-ghost btn--sm" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="{{ ver.source_code_url }}" class="btn-ghost btn--sm" target="_blank" rel="noopener noreferrer">{{ package_source_button_text }}</a>
         {% endif %}
       </div>
       {% if ver.release_notes %}

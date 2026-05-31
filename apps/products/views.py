@@ -31,6 +31,7 @@ class MainProductDetailView(DetailView):
         release_context = build_release_context(
             self.object.distribution,
             self.object.versions.filter(is_active=True),
+            self.object,
         )
         release_context["versions_archive_url"] = self.object.get_versions_archive_url()
         context.update(release_context)
@@ -52,7 +53,9 @@ class MainProductOlderVersionsView(TemplateView):
         context["sub_product"] = None
         context["product_detail_url"] = main_product.get_absolute_url()
         context.update(
-            build_archive_context(main_product.distribution, active_versions)
+            build_archive_context(
+                main_product.distribution, active_versions, main_product
+            )
         )
         return context
 
@@ -85,7 +88,7 @@ class SubProductDetailView(TemplateView):
         )
         active_versions = sub_product.versions.filter(is_active=True)
         release_context = build_release_context(
-            sub_product.distribution, active_versions
+            sub_product.distribution, active_versions, sub_product
         )
         release_context["versions_archive_url"] = sub_product.get_versions_archive_url()
         context.update(release_context)
@@ -113,6 +116,8 @@ class SubProductOlderVersionsView(TemplateView):
         context["sub_product"] = sub_product
         context["product_detail_url"] = sub_product.get_absolute_url()
         context.update(
-            build_archive_context(sub_product.distribution, active_versions)
+            build_archive_context(
+                sub_product.distribution, active_versions, sub_product
+            )
         )
         return context

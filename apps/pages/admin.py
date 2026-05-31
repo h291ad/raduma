@@ -63,10 +63,10 @@ class HomepageSectionAdmin(admin.ModelAdmin):
     )
 
 
-class AboutSectionItemInline(admin.StackedInline):
+class AboutSectionItemInline(admin.TabularInline):
     model = AboutSectionItem
     extra = 1
-    fields = ("badge", "title", "content", "url", "image", "image_alt", "is_featured", "order")
+    fields = ("icon", "title", "content", "url", "image", "image_alt", "badge", "is_featured", "order")
     ordering = ("order",)
 
 

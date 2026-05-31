@@ -83,7 +83,19 @@ class MainProductAdmin(admin.ModelAdmin):
     list_editable = ("order", "is_active", "show_on_homepage", "homepage_order")
     inlines = [MainProductArticleInline, MainProductVersionInline, SubProductInline]
     fieldsets = (
-        (None, {"fields": ("name", "slug", "short_description", "distribution")}),
+        (
+            None,
+            {
+                "fields": (
+                    "name",
+                    "slug",
+                    "short_description",
+                    "distribution",
+                    "package_resource_button_text",
+                    "package_source_button_text",
+                )
+            },
+        ),
         ("Description", {"fields": ("description_format", "description")}),
         ("Media", {"fields": ("image",)}),
         ("Homepage", {"fields": ("show_on_homepage", "homepage_order")}),
@@ -110,7 +122,20 @@ class SubProductAdmin(admin.ModelAdmin):
     raw_id_fields = ("main_product",)
     inlines = [SubProductArticleInline, SubProductVersionInline]
     fieldsets = (
-        (None, {"fields": ("main_product", "name", "slug", "distribution", "short_description")}),
+        (
+            None,
+            {
+                "fields": (
+                    "main_product",
+                    "name",
+                    "slug",
+                    "distribution",
+                    "short_description",
+                    "package_resource_button_text",
+                    "package_source_button_text",
+                )
+            },
+        ),
         ("Description", {"fields": ("description_format", "description")}),
         ("Media", {"fields": ("image", "logo")}),
         ("Homepage", {"fields": ("show_on_homepage", "homepage_order")}),

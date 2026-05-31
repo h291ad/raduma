@@ -1,0 +1,20 @@
+{% if item.image %}
+{% include "partials/_linked_card_open.html" with url=item.url card_class="supporter-card" %}
+  <div class="supporter-logo">
+    <img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }} logo" loading="lazy" />
+  </div>
+  <div class="supporter-body">
+    {% if item.icon %}<div class="feature-icon feature-icon--inline" aria-hidden="true">{{ item.icon }}</div>{% endif %}
+    {% if item.badge %}<div class="standard-badge">{{ item.badge }}</div>{% endif %}
+    {% if item.title %}<h3 class="supporter-name">{{ item.title }}</h3>{% endif %}
+    {% if item.content %}<p class="supporter-desc" data-readmore="88">{{ item.content }}</p>{% endif %}
+  </div>
+{% include "partials/_linked_card_close.html" with url=item.url %}
+{% else %}
+{% include "partials/_linked_card_open.html" with url=item.url card_class="feature-card" %}
+  {% if item.icon %}<div class="feature-icon" aria-hidden="true">{{ item.icon }}</div>{% endif %}
+  {% if item.badge %}<div class="standard-badge">{{ item.badge }}</div>{% endif %}
+  {% if item.title %}<h3 class="feature-title">{{ item.title }}</h3>{% endif %}
+  {% if item.content %}<p class="feature-desc" data-readmore="88">{{ item.content }}</p>{% endif %}
+{% include "partials/_linked_card_close.html" with url=item.url %}
+{% endif %}
